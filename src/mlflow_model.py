@@ -3,9 +3,11 @@ import numpy as np
 import mlflow
 import matplotlib.pyplot as plt
 import seaborn as sns
+import dagshub
 from sklearn.metrics import confusion_matrix
+dagshub.init(repo_owner='ankit-gadhwal', repo_name='mlflow_exp_dagshub', mlflow=True)
 mlflow.set_experiment("water_exp2")
-mlflow.set_tracking_uri('http://localhost:5000')
+mlflow.set_tracking_uri('https://dagshub.com/ankit-gadhwal/mlflow_exp_dagshub.mlflow')
 data = pd.read_csv(r"data\Watera.csv")
 from sklearn.model_selection import train_test_split
 train_data,test_data = train_test_split(data,test_size=0.20,random_state=42)
